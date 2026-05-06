@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <title>លំហាត់គណិតវិទ្យា</title>
+</head>
+<body>
+    <h1>លំហាត់គណិតវិទ្យា (Mathe)</h1>
+    <div id="task">កុំព្យូទ័រនឹងផ្តល់លំហាត់ជូនអ្នក...</div>
+    <input type="number" id="answer" placeholder="ចម្លើយ...">
+    <button onclick="checkTask()">ពិនិត្យលទ្ធផល</button>
+    <button onclick="generateMath()">បង្កើតលំហាត់ថ្មី</button>
+    <script>
+        let correctResult = 0;
+        function generateMath() {
+            let n1 = Math.floor(Math.random() * 20) + 1;
+            let n2 = Math.floor(Math.random() * 20) + 1;
+            document.getElementById('task').innerText = n1 + " + " + n2 + " = ?";
+            correctResult = n1 + n2;
+        }
+        function checkTask() {
+            let userAns = document.getElementById('answer').value;
+            if(parseInt(userAns) === correctResult) alert("ត្រឹមត្រូវ! ✔️");
+            else alert("ខុសហើយ ❌");
+        }
+    </script>
+</body>
+</html>
